@@ -1,0 +1,9 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>X video</title><style>body{margin:0;font:14px system-ui;color-scheme:light dark}#video{width:100%}blockquote{margin:8px}p{margin:8px}iframe{max-width:100%}</style></head><body><div id="video"></div><p id="status" role="status">X公式動画プレーヤーを読み込み中…</p><script>
+const q=new URLSearchParams(location.search),id=q.get('id'),handle=q.get('handle'),status=document.getElementById('status');
+if(!/^\d{1,25}$/.test(id||'')||!(/^[A-Za-z0-9_]{1,15}$/.test(handle||''))){status.textContent='無効な投稿URL';}else{
+const url='https://x.com/'+handle+'/status/'+id;
+const block=document.createElement('blockquote');block.className='twitter-video';block.setAttribute('data-status','hidden');block.setAttribute('data-dnt','true');const a=document.createElement('a');a.href=url;a.textContent='元のX動画を開く';a.target='_blank';a.rel='noopener noreferrer';block.append(a);document.getElementById('video').append(block);
+const js=document.createElement('script');js.src='https://platform.x.com/widgets.js';js.async=true;js.onerror=()=>{status.textContent='X公式ウィジェットを読み込めません。元投稿を開いてください。';};js.onload=()=>{const api=window.twttr;if(api?.events?.bind)api.events.bind('rendered',()=>{status.textContent='';status.hidden=true;});if(api?.widgets?.load)api.widgets.load(document.getElementById('video'));};document.head.append(js);
+setTimeout(()=>{if(!status.hidden)status.textContent='動画専用表示は未確認です。必要に応じて元投稿を開いてください。';},12000);
+}
+</script></body></html>
