@@ -1,0 +1,3 @@
+# VCT Highlight Player
+
+Personal-use prototype. No paid API or paid hosting required. Node 22+, npm install, npm start. Health endpoint /health, MCP endpoint /mcp. Configure optional TWITCH_CLIENT_ID and TWITCH_CLIENT_SECRET only in Render secrets; never commit them. X discovery uses ChatGPT web search, not paid X API. The widget uses official provider embeds; actual playback depends on ChatGPT and provider restrictions. Public MCP endpoint is rate limited but not authenticated; do not enable credentials until access control is configured. Use free Render only. No automatic paid upgrade. Test ChatGPT custom app availability and scheduled task support separately.
