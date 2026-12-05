@@ -1,0 +1,10 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Twitch diagnostic</title><style>body{font:14px system-ui;margin:8px;color-scheme:light dark}iframe{display:block;border:0;width:100%;min-width:400px;height:300px}section{overflow-x:auto}p{overflow-wrap:anywhere}</style></head><body><h3>Twitch 診断 v0.1.5</h3><p id="info"></p><section id="video"></section><p><a id="source" target="_blank" rel="noopener">Twitchで開く</a></p><script>
+const id=new URLSearchParams(location.search).get('clip');const info=document.getElementById('info');
+if(!/^[A-Za-z0-9_-]{1,200}$/.test(id||'')){info.textContent='無効なクリップID';document.getElementById('source').hidden=true;}else{
+const domains=new Set([location.hostname]);for(const origin of Array.from(location.ancestorOrigins||[])){try{const u=new URL(origin);if(u.protocol==='https:')domains.add(u.hostname);}catch{}}
+try{if(document.referrer){const u=new URL(document.referrer);if(u.protocol==='https:')domains.add(u.hostname);}}catch{}
+const src=new URL('https://clips.twitch.tv/embed');src.searchParams.set('clip',id);src.searchParams.set('autoplay','false');for(const d of domains)src.searchParams.append('parent',d);
+const frame=document.createElement('iframe');frame.title='Twitch clip';frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';frame.width='400';frame.height='300';frame.src=src.href;
+const report=()=>{info.textContent='親ドメイン: '+[...domains].join(', ')+' | iframe '+Math.round(frame.getBoundingClientRect().width)+' × '+Math.round(frame.getBoundingClientRect().height)+' px | 再生は目視確認';};
+document.getElementById('video').append(frame);report();window.addEventListener('resize',report);document.getElementById('source').href='https://clips.twitch.tv/'+id;}
+</script></body></html>
